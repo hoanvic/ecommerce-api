@@ -2,8 +2,8 @@ package com.example.ecommerceapi.controller;
 
 import com.example.ecommerceapi.entity.User;
 import com.example.ecommerceapi.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,13 +27,18 @@ public class UserController {
     }
 
     @PostMapping("/createUser")
-    User createUser(@RequestBody User userRequest) {
+    User createUser(@RequestBody @Valid User userRequest) {
         return userService.create(userRequest);
     }
 
     @PutMapping("/{userId}")
     User updateUser(@PathVariable String userId, @RequestBody User userRequest) {
         return userService.updateUser(userId, userRequest);
+    }
+
+    @DeleteMapping("/{userId}")
+    boolean deleteUser(@PathVariable String userId) {
+        return userService.deleteUser(userId);
     }
 
 }

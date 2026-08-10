@@ -15,13 +15,14 @@ public class UserService {
 
     public User create(User userRequest) {
         User user = new User();
+
         user.setUsername(userRequest.getUsername());
         user.setPassword(userRequest.getPassword());
         user.setFirstName(userRequest.getFirstName());
         user.setLastName(userRequest.getLastName());
         user.setDob(userRequest.getDob());
-        return userRepository.save(user);
 
+        return userRepository.save(user);
     }
 
     public List<User> findAll() {
@@ -29,7 +30,7 @@ public class UserService {
     }
 
     public User findUserById(String id) {
-        return userRepository.findById(id).orElse(null);
+        return userRepository.findById(id).orElseThrow(()-> new RuntimeException("User not found"));
     }
 
     public User updateUser(String userId, User userRequest) {
@@ -40,5 +41,13 @@ public class UserService {
         user.setLastName(userRequest.getLastName());
         user.setDob(userRequest.getDob());
         return userRepository.save(user);
+    }
+
+    public boolean deleteUser(String userId) {
+        if(userRepository.findById(userId).isPresent()) {
+            userRepository.deleteById(userId);
+            return true;
+        }
+        return false;
     }
 }
