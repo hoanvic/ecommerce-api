@@ -17,7 +17,6 @@ public class SecurityConfig {
 
     private static final String[] PUBLIC_ENDPOINTS = {"/users/createUser" ,"/auth/token" };
 
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
