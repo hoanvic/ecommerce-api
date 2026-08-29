@@ -15,7 +15,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private static final String[] PUBLIC_ENDPOINTS = {"/users/createUser" ,"/auth/token" };
+    private static final String[] PUBLIC_ENDPOINTS = {"/users/createUser", "/auth/token"};
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -32,6 +32,6 @@ public class SecurityConfig {
 
     @Bean
     PasswordEncoder passwordEncoder() {
-       return new BCryptPasswordEncoder(10);
+        return new BCryptPasswordEncoder(10);
     }
 }
