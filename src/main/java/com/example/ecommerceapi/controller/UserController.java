@@ -2,7 +2,6 @@ package com.example.ecommerceapi.controller;
 
 import com.example.ecommerceapi.common.ApiResponse;
 import com.example.ecommerceapi.dto.request.UserCreationRequest;
-import com.example.ecommerceapi.dto.response.PageResponse;
 import com.example.ecommerceapi.dto.response.UserResponse;
 import com.example.ecommerceapi.service.UserService;
 import lombok.AccessLevel;
@@ -22,15 +21,6 @@ public class UserController {
 
         return ApiResponse.<UserResponse>builder()
                 .result(userService.create(request))
-                .build();
-    }
-
-    @GetMapping
-    ApiResponse<PageResponse<UserResponse>> findAllUser(@RequestParam int page,
-                                                        @RequestParam(defaultValue = "10") int size) {
-
-        return ApiResponse.<PageResponse<UserResponse>>builder()
-                .result(userService.findAllUser(page, size))
                 .build();
     }
 }
